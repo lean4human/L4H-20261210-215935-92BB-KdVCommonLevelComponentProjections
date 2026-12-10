@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215935-92BB-KdVCommonLevelComponentProjections",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix real values $h_\\ast$ and $f_\\ast$ of the two integrals in the KdV reduction. Restrict their common level set to the region $\\Delta=w^2-4z<0$. Compute and plot the projection onto the original $(w,z)$-plane of each connected component of this restricted level set.\n\nCompare these projections with those of the connected components over $\\Delta>0$ for the same polynomial and the same values $h_\\ast,f_\\ast$. Give the exact planar region of each projection, including the multiplicity when distinct components have coincident projections.",
+          "title": "Projections of common level components in the KdV reduction",
+          "value": "At fixed KdV integral values, the component projections tell where each connected phase space component can be observed in the original plane. Comparing the two regions at identical levels shows both the accessible configurations and where several components project onto the same planar region."
+        },
+        "zh": {
+          "statement": "在 KdV 约化中，固定两个积分的实数取值 $h_\\ast$ 和 $f_\\ast$。把它们的公共能级集限制在 $\\Delta=w^2-4z<0$ 的区域内。计算并绘制该限制能级集的每个连通分支在原 $(w,z)$ 平面上的投影。\n\n对同一个多项式及同一组取值 $h_\\ast,f_\\ast$，将这些投影与 $\\Delta>0$ 区域内各连通分支的投影比较。给出每个投影的精确平面区域。不同连通分支的投影重合时，保留其重数。",
+          "title": "KdV 约化中公共能级连通分支的投影",
+          "value": "在固定 KdV 积分值时，连通分支的投影说明每个相空间分支可以在原平面的何处观测到。用同一组能级比较两侧，可以确定哪些构形可达，以及哪些平面区域是多个相空间分支的共同投影。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 4.2, KdV equation, Problem 10, PDF page 30",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev, and Matveev posed Problem 10 and supplied the separation relations, Figure 7 for real admissibility, and the coordinate change for the comparison.",
+        "revision": "0b1dbd0d161538664daa9868b5bf8fcab3a0ad58",
+        "sha256": "61df2974965e64db2f610a413e2861492b764fecddbd3db60c994795296cae35"
+      },
+      "state": "preparing",
+      "target_digest": "fd7f2d2a8dc833974475b8f965cfa6824a0b1dc6bb18a04db5916d5d1a5b7766"
+    }
+  }
 }
