@@ -24,6 +24,30 @@
           "value": "在固定 KdV 积分值时，连通分支的投影说明每个相空间分支可以在原平面的何处观测到。用同一组能级比较两侧，可以确定哪些构形可达，以及哪些平面区域是多个相空间分支的共同投影。"
         }
       },
+      "review": {
+        "boundary_cases": "Five distinct roots of the original quintic do not impose simplicity on the separation polynomial. The proposed counts include singular levels, repeated separation roots, isolated zero intervals, unbounded intervals, and strict ordering of real roots.",
+        "correspondence": {
+          "conclusion": "The target specifies the complex-side full-region projections with a proposed component count and the real-side admissible interval cells with proposed pointwise multiplicities. Both sides are exact images in original base coordinates.",
+          "correspondence": "The frozen formulas preserve the original signs, domains, separation coordinates and parameter order. The explicit classification formulas on the right are candidate answers to be verified through the component bijections and coverage assertions.",
+          "definitions": "The original real cotangent phase space, companion characteristic quadratic, polynomial potentials, Hamiltonian and first integral agree with the frozen definitions. Maximal connected subsets and finite indexed exact projected sets specify what is to be computed.",
+          "hypotheses": "The setting is the two-degree-of-freedom KdV reduction with normalized constant auxiliary polynomial and a real monic quintic with five distinct real roots. The two real levels are arbitrary, and the strict discriminant regions are treated with shared parameters.",
+          "reviewer": "site-review-7GdEX6eDtSALvXbvBQYPFWQ_-VviMSGAJ0WwjRc3yH8",
+          "scope": "The original question contains a complex-side computation and a dependent same-level comparison. Exact projection sets express the requested plots mathematically, with coincident component projections counted separately. Neighboring numbered problems have distinct questions.",
+          "source_statement": "Section 4.2, Problem 10, page 30, asks for each connected component projection over the negative discriminant and comparison with the positive discriminant at the same fixed integral levels. The frozen manuscript expresses the complete question."
+        },
+        "dependencies": "The exact original source is arXiv version 2611.39065v1, Sections 4.1 and 4.2, particularly equation 28, the separation equations on page 29 and Problem 10 on page 30. The target imports Mathlib and supplies the local definitions directly.",
+        "domains": "All coefficients, integral levels, base and original cotangent coordinates are real. Complex arithmetic concerns the nonreal conjugate separation roots. Strict inequalities exclude the discriminant zero locus from both restricted fibers.",
+        "evidence": {
+          "audit_sha256": "1783b403440e95193ef585f7687118cde8773dc916b3e69547c5ca1050f9d8f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "99d2d55e606aa7fefd49da619363a354203711bcef33572ceaf74e173641e193"
+        },
+        "nonvacuity": "A monic product with five distinct real roots witnesses the parameter condition. Both base regions exist, and the asserted component bijections and pointwise multiplicities oblige the stated projection coverage for each fixed level.",
+        "preparer": "site-publication-0b1dbd0d161538664daa9868b5bf8fcab3a0ad58",
+        "reviewer": "site-review-7GdEX6eDtSALvXbvBQYPFWQ_-VviMSGAJ0WwjRc3yH8",
+        "source_sha256": "61df2974965e64db2f610a413e2861492b764fecddbd3db60c994795296cae35",
+        "target_digest": "fd7f2d2a8dc833974475b8f965cfa6824a0b1dc6bb18a04db5916d5d1a5b7766"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "0b1dbd0d161538664daa9868b5bf8fcab3a0ad58",
         "sha256": "61df2974965e64db2f610a413e2861492b764fecddbd3db60c994795296cae35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd7f2d2a8dc833974475b8f965cfa6824a0b1dc6bb18a04db5916d5d1a5b7766"
     }
   }
