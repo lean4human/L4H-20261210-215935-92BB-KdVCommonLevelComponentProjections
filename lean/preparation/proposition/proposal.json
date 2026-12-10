@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the two-degree-of-freedom system of Sections 4.1 and 4.2 with $N=2$, $n=1$, $d=0$ and $m(\\lambda)=1$. Let $c\\in\\mathbb R[\\lambda]$ be monic of degree five with five distinct real roots. The phase space is $T^*\\mathbb R^2$ with canonical coordinates $(w,z,p_w,p_z)$ and the projection is $\\pi(w,z,p_w,p_z)=(w,z)$.",
+      "id": "system-and-coefficients",
+      "lean_fragment": "  let Quintic := ℝ × ℝ × ℝ × ℝ × ℝ\n  let evalQuintic {R : Type} [Ring R] (c : Quintic) (coeff : ℝ → R) (x : R) : R :=\n    let (a4, a3, a2, a1, a0) := c\n    ((((x + coeff a4) * x + coeff a3) * x + coeff a2) * x + coeff a1) * x + coeff a0\n  let hasFiveDistinctRealRoots (c : Quintic) : Prop :=\n    ∃ r1 r2 r3 r4 r5 : ℝ,\n      r1 < r2 ∧ r2 < r3 ∧ r3 < r4 ∧ r4 < r5 ∧\n        evalQuintic c id r1 = 0 ∧ evalQuintic c id r2 = 0 ∧ evalQuintic c id r3 = 0 ∧\n        evalQuintic c id r4 = 0 ∧ evalQuintic c id r5 = 0\n  let Base := ℝ × ℝ\n  let Phase := Base × (ℝ × ℝ)\n  let baseProjection (x : Phase) : Base := x.1\n  let discriminant (q : Base) : ℝ := q.1 ^ 2 - 4 * q.2\n  let complexRegion : Set Base := {q | discriminant q < 0}\n  let realRegion : Set Base := {q | 0 < discriminant q}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator and the potentials are defined by\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad\nc(M)=g_1M+g_2\\operatorname{Id}.\n$$\nEquivalently, $g_1\\lambda+g_2$ is the remainder of $c(\\lambda)$ modulo $\\lambda^2+w\\lambda+z$. The two integrals are\n$$\n\\begin{aligned}\nh&=\\tfrac12(2p_wp_z+wp_z^2)+g_1,\\\\\nf&=\\tfrac12\\bigl(-p_w^2-2wp_wp_z+(z-w^2)p_z^2\\bigr)-g_2.\n\\end{aligned}\n$$",
+      "id": "potentials-and-integrals",
+      "lean_fragment": "  let potentials (c : Quintic) (q : Base) : ℝ × ℝ :=\n    let (a4, a3, a2, a1, a0) := c\n    [1, a4, a3, a2, a1, a0].foldl\n      (fun (remainder : ℝ × ℝ) a =>\n        (remainder.2 - q.1 * remainder.1, a - q.2 * remainder.1))\n      (0, 0)\n  let hamiltonian (c : Quintic) (x : Phase) : ℝ :=\n    let (w, _) := x.1\n    let (pw, pz) := x.2\n    (2 * pw * pz + w * pz ^ 2) / 2 + (potentials c x.1).1\n  let firstIntegral (c : Quintic) (x : Phase) : ℝ :=\n    let (w, z) := x.1\n    let (pw, pz) := x.2\n    (-(pw ^ 2) - 2 * w * pw * pz + (z - w ^ 2) * pz ^ 2) / 2 -\n      (potentials c x.1).2\n  let commonLevel (c : Quintic) (h f : ℝ) (region : Set Base) : Set Phase :=\n    {x | baseProjection x ∈ region ∧ hamiltonian c x = h ∧ firstIntegral c x = f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the two strict regions the level equations are $h=h_\\ast$ and $f=f_\\ast$. Allow arbitrary real $h_\\ast,f_\\ast$, including singular levels. The separation coordinates are the roots $\\lambda_1,\\lambda_2$ of $\\lambda^2+w\\lambda+z=0$, ordered $\\lambda_1>\\lambda_2$ in the real region and conjugate in the complex region. To compare the plots in the original plane, use $w=-(\\lambda_1+\\lambda_2)$ and $z=\\lambda_1\\lambda_2$. The flat coordinates $\\mu_1=w$, $\\mu_2=z-\\tfrac14w^2$ are also available for numerical plotting.",
+      "id": "level-regions-and-coordinates",
+      "lean_fragment": "  let upperRoot (q : Base) : ℝ := (-q.1 + Real.sqrt (discriminant q)) / 2\n  let lowerRoot (q : Base) : ℝ := (-q.1 - Real.sqrt (discriminant q)) / 2\n  let separation (c : Quintic) (h f t : ℝ) : ℝ := t * h - f - evalQuintic c id t\n  let complexSeparation (c : Quintic) (h f : ℝ) (t : ℂ) : ℂ :=\n    t * (h : ℂ) - (f : ℂ) - evalQuintic c (fun a => (a : ℂ)) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix real values $h_\\ast$ and $f_\\ast$ of the two integrals in the KdV reduction. Restrict their common level set to the region $\\Delta=w^2-4z<0$. Compute and plot the projection onto the original $(w,z)$-plane of each connected component of this restricted level set.",
+      "id": "complex-component-projections",
+      "lean_fragment": "        drawsComponents (commonLevel c h f complexRegion)\n          (fun _ : Fin (complexCount c h f) => complexRegion) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compare these projections with those of the connected components over $\\Delta>0$ for the same polynomial and the same values $h_\\ast,f_\\ast$. Give the exact planar region of each projection, including the multiplicity when distinct components have coincident projections.",
+      "id": "real-component-projections-and-comparison",
+      "lean_fragment": "        drawsComponents (commonLevel c h f realRegion)\n          (fun i : Fin n => cellPoints (cells i)) ∧\n        (∀ i : Fin n, isAdmissibleCell (cells i) (separation c h f)) ∧\n        (∀ q : Base, q ∈ realRegion →\n          Nat.card {i : Fin n // q ∈ cellPoints (cells i)} =\n            realCountAt (separation c h f) (upperRoot q) (lowerRoot q))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b1dbd0d161538664daa9868b5bf8fcab3a0ad58",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the exact projected regions of each component and their multiplicities at identical integral levels. The complex-region count and real-region cell and sign counts are explicit proof obligations, including singular levels.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed Problem 10 in Section 4.2 of their November 2026 preprint and provided the integrals, separation relations, real admissibility in Figure 7 and plotting coordinates.",
+      "motivation": "The original paper asks how the components of a common level of the two KdV integrals project onto the real configuration plane, and how the pictures compare in the regions of real and conjugate separation coordinates.",
+      "statement": "Fix real values $h_\\ast$ and $f_\\ast$ of the two integrals in the KdV reduction. Restrict their common level set to the region $\\Delta=w^2-4z<0$. Compute and plot the projection onto the original $(w,z)$-plane of each connected component of this restricted level set.\n\nCompare these projections with those of the connected components over $\\Delta>0$ for the same polynomial and the same values $h_\\ast,f_\\ast$. Give the exact planar region of each projection, including the multiplicity when distinct components have coincident projections.",
+      "title": "Projections of common level components in the KdV reduction"
+    },
+    "zh": {
+      "contribution": "形式命题给出每个连通分支的精确投影区域及其重数。复区的分支计数与实区的最大非负区间和动量符号计数均为待证义务，并覆盖奇异能级。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在 2026 年 11 月的预印本第 4.2 节提出第 10 题，并给出积分、分离关系、图 7 的实区可达条件和绘图坐标。",
+      "motivation": "原文询问 KdV 两个积分的公共能级连通分支如何投影到实构形平面，以及实分离坐标区域与共轭复分离坐标区域中同一能级的投影如何比较。",
+      "statement": "在 KdV 约化中，固定两个积分的实数取值 $h_\\ast$ 和 $f_\\ast$。把它们的公共能级集限制在 $\\Delta=w^2-4z<0$ 的区域内。计算并绘制该限制能级集的每个连通分支在原 $(w,z)$ 平面上的投影。\n\n对同一个多项式及同一组取值 $h_\\ast,f_\\ast$，将这些投影与 $\\Delta>0$ 区域内各连通分支的投影比较。给出每个投影的精确平面区域。不同连通分支的投影重合时，保留其重数。",
+      "title": "KdV 约化中公共能级连通分支的投影"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215935-92BB-KdVCommonLevelComponentProjections",
+  "review_scope": {
+    "boundary_cases": "Five distinct roots of the original quintic do not impose simplicity on the separation polynomial. The proposed counts include singular levels, repeated separation roots, isolated zero intervals, unbounded intervals, and strict ordering of real roots.",
+    "correspondence": {
+      "conclusion": "The target specifies the complex-side full-region projections with a proposed component count and the real-side admissible interval cells with proposed pointwise multiplicities. Both sides are exact images in original base coordinates.",
+      "correspondence": "The frozen formulas preserve the original signs, domains, separation coordinates and parameter order. The explicit classification formulas on the right are candidate answers to be verified through the component bijections and coverage assertions.",
+      "definitions": "The original real cotangent phase space, companion characteristic quadratic, polynomial potentials, Hamiltonian and first integral agree with the frozen definitions. Maximal connected subsets and finite indexed exact projected sets specify what is to be computed.",
+      "hypotheses": "The setting is the two-degree-of-freedom KdV reduction with normalized constant auxiliary polynomial and a real monic quintic with five distinct real roots. The two real levels are arbitrary, and the strict discriminant regions are treated with shared parameters.",
+      "reviewer": "site-review-7GdEX6eDtSALvXbvBQYPFWQ_-VviMSGAJ0WwjRc3yH8",
+      "scope": "The original question contains a complex-side computation and a dependent same-level comparison. Exact projection sets express the requested plots mathematically, with coincident component projections counted separately. Neighboring numbered problems have distinct questions.",
+      "source_statement": "Section 4.2, Problem 10, page 30, asks for each connected component projection over the negative discriminant and comparison with the positive discriminant at the same fixed integral levels. The frozen manuscript expresses the complete question."
+    },
+    "dependencies": "The exact original source is arXiv version 2611.39065v1, Sections 4.1 and 4.2, particularly equation 28, the separation equations on page 29 and Problem 10 on page 30. The target imports Mathlib and supplies the local definitions directly.",
+    "domains": "All coefficients, integral levels, base and original cotangent coordinates are real. Complex arithmetic concerns the nonreal conjugate separation roots. Strict inequalities exclude the discriminant zero locus from both restricted fibers.",
+    "nonvacuity": "A monic product with five distinct real roots witnesses the parameter condition. Both base regions exist, and the asserted component bijections and pointwise multiplicities oblige the stated projection coverage for each fixed level.",
+    "preparer": "site-publication-0b1dbd0d161538664daa9868b5bf8fcab3a0ad58",
+    "reviewer": "site-review-7GdEX6eDtSALvXbvBQYPFWQ_-VviMSGAJ0WwjRc3yH8",
+    "source_sha256": "61df2974965e64db2f610a413e2861492b764fecddbd3db60c994795296cae35",
+    "target_digest": "fd7f2d2a8dc833974475b8f965cfa6824a0b1dc6bb18a04db5916d5d1a5b7766"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 4.2, KdV equation, Problem 10, PDF page 30",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev, and Matveev posed Problem 10 and supplied the separation relations, Figure 7 for real admissibility, and the coordinate change for the comparison.",
+    "revision": "0b1dbd0d161538664daa9868b5bf8fcab3a0ad58",
+    "sha256": "61df2974965e64db2f610a413e2861492b764fecddbd3db60c994795296cae35"
+  },
+  "source_digest": "61df2974965e64db2f610a413e2861492b764fecddbd3db60c994795296cae35",
+  "sources": {
+    "README.md": {
+      "sha256": "61df2974965e64db2f610a413e2861492b764fecddbd3db60c994795296cae35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Quintic := ℝ × ℝ × ℝ × ℝ × ℝ\n  let evalQuintic {R : Type} [Ring R] (c : Quintic) (coeff : ℝ → R) (x : R) : R :=\n    let (a4, a3, a2, a1, a0) := c\n    ((((x + coeff a4) * x + coeff a3) * x + coeff a2) * x + coeff a1) * x + coeff a0\n  let hasFiveDistinctRealRoots (c : Quintic) : Prop :=\n    ∃ r1 r2 r3 r4 r5 : ℝ,\n      r1 < r2 ∧ r2 < r3 ∧ r3 < r4 ∧ r4 < r5 ∧\n        evalQuintic c id r1 = 0 ∧ evalQuintic c id r2 = 0 ∧ evalQuintic c id r3 = 0 ∧\n        evalQuintic c id r4 = 0 ∧ evalQuintic c id r5 = 0\n  let Base := ℝ × ℝ\n  let Phase := Base × (ℝ × ℝ)\n  let baseProjection (x : Phase) : Base := x.1\n  let discriminant (q : Base) : ℝ := q.1 ^ 2 - 4 * q.2\n  let complexRegion : Set Base := {q | discriminant q < 0}\n  let realRegion : Set Base := {q | 0 < discriminant q}\n\n  let potentials (c : Quintic) (q : Base) : ℝ × ℝ :=\n    let (a4, a3, a2, a1, a0) := c\n    [1, a4, a3, a2, a1, a0].foldl\n      (fun (remainder : ℝ × ℝ) a =>\n        (remainder.2 - q.1 * remainder.1, a - q.2 * remainder.1))\n      (0, 0)\n  let hamiltonian (c : Quintic) (x : Phase) : ℝ :=\n    let (w, _) := x.1\n    let (pw, pz) := x.2\n    (2 * pw * pz + w * pz ^ 2) / 2 + (potentials c x.1).1\n  let firstIntegral (c : Quintic) (x : Phase) : ℝ :=\n    let (w, z) := x.1\n    let (pw, pz) := x.2\n    (-(pw ^ 2) - 2 * w * pw * pz + (z - w ^ 2) * pz ^ 2) / 2 -\n      (potentials c x.1).2\n  let commonLevel (c : Quintic) (h f : ℝ) (region : Set Base) : Set Phase :=\n    {x | baseProjection x ∈ region ∧ hamiltonian c x = h ∧ firstIntegral c x = f}\n\n  let isFiberComponent (fiber component : Set ((ℝ × ℝ) × (ℝ × ℝ))) : Prop :=\n    IsConnected component ∧ component ⊆ fiber ∧\n      ∀ larger : Set ((ℝ × ℝ) × (ℝ × ℝ)),\n        IsConnected larger → component ⊆ larger → larger ⊆ fiber → larger ⊆ component\n  let drawsComponents {n : ℕ} (fiber : Set Phase) (plot : Fin n → Set Base) : Prop :=\n    ∃ components : Fin n ≃ {s : Set Phase // isFiberComponent fiber s},\n      ∀ i, plot i = Set.image baseProjection (components i).val\n\n  let upperRoot (q : Base) : ℝ := (-q.1 + Real.sqrt (discriminant q)) / 2\n  let lowerRoot (q : Base) : ℝ := (-q.1 - Real.sqrt (discriminant q)) / 2\n  let separation (c : Quintic) (h f t : ℝ) : ℝ := t * h - f - evalQuintic c id t\n  let complexSeparation (c : Quintic) (h f : ℝ) (t : ℂ) : ℂ :=\n    t * (h : ℂ) - (f : ℂ) - evalQuintic c (fun a => (a : ℂ)) t\n\n  let PlotInterval := Option ℝ × Option ℝ\n  let intervalContains (interval : PlotInterval) (t : ℝ) : Prop :=\n    (∀ a : ℝ, interval.1 = some a → a ≤ t) ∧\n      (∀ b : ℝ, interval.2 = some b → t ≤ b)\n  let sameNonnegativeInterval (p : ℝ → ℝ) (s t : ℝ) : Prop :=\n    ∀ u : ℝ, min s t ≤ u → u ≤ max s t → 0 ≤ p u\n  let isMaximalNonnegative (interval : PlotInterval) (p : ℝ → ℝ) : Prop :=\n    ∃ t : ℝ, intervalContains interval t ∧\n      ∀ s : ℝ, intervalContains interval s ↔ sameNonnegativeInterval p t s\n\n  let OrderedCell := PlotInterval × PlotInterval\n  let cellPoints (cell : OrderedCell) : Set Base :=\n    {q | q ∈ realRegion ∧\n      intervalContains cell.1 (upperRoot q) ∧ intervalContains cell.2 (lowerRoot q)}\n  let isAdmissibleCell (cell : OrderedCell) (p : ℝ → ℝ) : Prop :=\n    isMaximalNonnegative cell.1 p ∧ isMaximalNonnegative cell.2 p ∧\n      ∃ s t : ℝ, t < s ∧ intervalContains cell.1 s ∧ intervalContains cell.2 t\n\n  let signChoices (hasTurningPoint : Prop) : ℕ :=\n    @ite ℕ hasTurningPoint (Classical.propDecidable hasTurningPoint) 1 2\n  let complexCount (c : Quintic) (h f : ℝ) : ℕ :=\n    signChoices (∃ t : ℂ, 0 < t.im ∧ complexSeparation c h f t = 0)\n  let realCountAt (p : ℝ → ℝ) (s t : ℝ) : ℕ :=\n    let hasMotion := 0 ≤ p s ∧ 0 ≤ p t\n    @ite ℕ hasMotion (Classical.propDecidable hasMotion)\n      (signChoices (∃ a b : ℝ, b < a ∧\n        sameNonnegativeInterval p s a ∧ sameNonnegativeInterval p t b ∧ p a = 0) *\n      signChoices (∃ a b : ℝ, b < a ∧\n        sameNonnegativeInterval p s a ∧ sameNonnegativeInterval p t b ∧ p b = 0))\n      0\n\n  ∀ c : Quintic, hasFiveDistinctRealRoots c →\n    ∀ h f : ℝ,\n      ∃ (n : ℕ) (cells : Fin n → OrderedCell),\n        drawsComponents (commonLevel c h f complexRegion)\n          (fun _ : Fin (complexCount c h f) => complexRegion) ∧\n        drawsComponents (commonLevel c h f realRegion)\n          (fun i : Fin n => cellPoints (cells i)) ∧\n        (∀ i : Fin n, isAdmissibleCell (cells i) (separation c h f)) ∧\n        (∀ q : Base, q ∈ realRegion →\n          Nat.card {i : Fin n // q ∈ cellPoints (cells i)} =\n            realCountAt (separation c h f) (upperRoot q) (lowerRoot q))\n",
+    "state": "preparing",
+    "target_digest": "fd7f2d2a8dc833974475b8f965cfa6824a0b1dc6bb18a04db5916d5d1a5b7766"
+  },
+  "target_id": "proposition"
+}

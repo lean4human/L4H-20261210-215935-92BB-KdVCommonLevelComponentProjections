@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The original quintic has distinct roots, while its associated separation polynomial may have repeated roots at singular levels. Both strict regions exclude the discriminant zero boundary.",
+      "clause": "system-and-coefficients",
+      "conclusion": "Every admissible system is included in the classification of common-level components on the two strict discriminant regions.",
+      "definitions": "Five real coefficients represent the lower coefficients of a monic quintic through Horner evaluation. The base and phase spaces are products of two and four real coordinates respectively.",
+      "dependencies": "The paper defines the affine plane and companion matrix in Section 4.1 and specifies the KdV specialization and five real roots in Section 4.2.",
+      "hypotheses": "The five strictly ordered roots are precisely the distinct real roots required in Section 4.2. The degree and leading coefficient are built into evaluation, and the constant polynomial m is normalized to one.",
+      "nonvacuity": "The coefficient tuple for the product of the five linear factors with roots negative two, negative one, zero, one and two satisfies the root premise. All real integral levels remain allowed.",
+      "quantifiers": "The final proposition quantifies every real monic quintic having five strictly ordered real zeros, followed by every pair of real integral values.",
+      "scope_and_credit": "The system and parameter assumptions belong to Bolsinov, Konyaev and Matveev, Section 4.2. The coefficient tuple and product spaces express that same setup in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definitions still apply when a momentum vanishes or a level is singular. Their polynomial form has no artificial denominator at coalescing characteristic roots.",
+      "clause": "potentials-and-integrals",
+      "conclusion": "The Lean Hamiltonian has the positive first potential coefficient and the first integral has the negative second coefficient. Their quadratic terms and half factors agree with the paper and frozen equations.",
+      "definitions": "The companion matrix satisfies its monic characteristic quadratic. Multiplying a linear remainder by the characteristic variable and adding the next coefficient gives exactly the two coordinates of the fold. These yield the two potential coefficients.",
+      "dependencies": "Section 4.1 gives the companion matrix, quadratic functions and signs of the potentials. Section 4.2 sets m to one, so reduction modulo the characteristic quadratic gives the required coefficients.",
+      "hypotheses": "The potential uses the normalized constant m. The canonical variables are real, and no division by the discriminant or assumption on nonzero momenta enters the two integrals.",
+      "nonvacuity": "The remainder is determined for every real base point by its monic quadratic, and the integral values are defined for every real phase point.",
+      "quantifiers": "For every allowed quintic, base point and real momentum pair, the displayed potentials and both integrals are evaluated at that same phase point.",
+      "scope_and_credit": "This clause formalizes the original authors’ equations on pages 27 and 28. It supplies the actual level-set definitions used in Problem 10 rather than a different KdV system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero discriminant is excluded by the original question. No limit or extension across the diagonal is required. Repeated roots of the separation polynomial inside either strict region are allowed.",
+      "clause": "level-regions-and-coordinates",
+      "conclusion": "The ordered roots identify real admissible plots in the original plane by inverse Vieta coordinates. The optional flat coordinates in the manuscript express the same parabolic boundary and are available for plotting.",
+      "definitions": "The discriminant is the square of the first base coordinate minus four times the second. The upper and lower roots are the quadratic formulas with positive and negative square-root terms. The separation polynomial uses the first root variable times the Hamiltonian value minus the first integral value and original quintic.",
+      "dependencies": "Equation 28 gives the root expressions, the separated squared-momentum equations on page 29 give the polynomial, and the lines immediately following Problem 10 give the Vieta and flat coordinates.",
+      "hypotheses": "The real root coordinates are used only over the strict positive discriminant region. The complex polynomial uses the same real coefficients embedded in the complex field.",
+      "nonvacuity": "Both strict base regions are nonempty, and the ordered pairs of distinct real roots parameterize the positive region. Nonreal upper-half-plane roots parameterize the negative region.",
+      "quantifiers": "The same arbitrary real integral values are used on both sides. Each point of the strict real region has an ordered pair of real roots, while the strict negative region has a conjugate pair.",
+      "scope_and_credit": "The paper supplies the coordinates and algebraic separation relations. The flat coordinates are optional computational aids, and the formal target represents the resulting plots directly in the requested original plane.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper-half-plane zero test includes multiple zeros. Coincident projections remain distinct indexed copies, and the diagonal lies outside every projected region.",
+      "clause": "complex-component-projections",
+      "conclusion": "The formula asserts that the entire strict negative region is the projection of each component and explicitly gives one or two components. This is a definite proposed answer to the authors’ request for exact plots and keeps the component-wise multiplicity.",
+      "definitions": "The preceding commonLevel definition intersects both integral equalities with the base region. isFiberComponent is maximal connected subset of that restricted real phase space. drawsComponents uses a bijection and equality of every projected set.",
+      "dependencies": "Problem 10 asks for these projections in the original plane. Proving the asserted count and images requires the separated complex square-root description and its connectivity, which are obligations of this target.",
+      "hypotheses": "The negative discriminant is strict and both integrals are fixed. The level can be singular. The number of copies of the complex region is the candidate count determined by whether the complex separation polynomial has an upper-half-plane zero.",
+      "nonvacuity": "The level parameters are arbitrary and the classification demands a bijection with all actual components. A positive proposed component count cannot be satisfied by an empty fiber or a fabricated plot.",
+      "quantifiers": "For every allowed quintic and every real pair of fixed levels, the conclusion covers every connected component of the common level restricted to the negative discriminant region.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev ask for the complex-side plots on page 30. The proposed count and image formula come from the formalization and require proof. The source does not give that full classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval and count definitions include isolated zero intervals, repeated separation roots and unbounded endpoints. Interval pairs with no strictly ordered point are excluded, and equal characteristic roots are outside the strict region. Singular levels remain in the universal quantifiers.",
+      "clause": "real-component-projections-and-comparison",
+      "conclusion": "Every component must project exactly to its indexed cell in the original base plane, and every indexed cell comes from one actual component. The pointwise count is zero outside the admissible locus and the specified product of sign counts inside it. Together with the complex-side formula this gives the comparison at identical levels.",
+      "definitions": "Each plot is a cell given by two maximal closed nonnegative intervals of the separation polynomial, tested on the ordered upper and lower roots. Optional endpoints encode unbounded intervals. The component bijection and the cardinality of indices through a point count coincident projections.",
+      "dependencies": "Page 29 gives separated momentum squares equal to twice the separation polynomial and the nonnegative region in Figure 7. Page 30 requests comparison via the Vieta transformation. The component gluing and multiplicity formulas still require proof.",
+      "hypotheses": "Admissibility requires the two intervals to be nonnegative maximal intervals with a strictly ordered pair. The multiplicity uses the two possible momentum signs unless the corresponding coordinate can reach a zero within that ordered cell.",
+      "nonvacuity": "The count and the component bijection force actual coverage at every accessible real point, forbid extraneous components and allow an empty real projection family if appropriate. The specified cells carry the full geometric regions rather than a bare existence of a plot.",
+      "quantifiers": "For the identical quintic and pair of real level values, the target quantifies an indexed finite family and every point in the strict real region. Both parts of the conclusion use the same params.",
+      "scope_and_credit": "The original authors give real admissibility and ask the same-level comparison in Problem 10. The maximal-interval and sign-count formulas are the selected explicit candidate answer to the full projection question, with no claim of an already published proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "99d2d55e606aa7fefd49da619363a354203711bcef33572ceaf74e173641e193",
+  "repository": "lean4human/L4H-20261210-215935-92BB-KdVCommonLevelComponentProjections",
+  "reviewer_operation": "site-review-7GdEX6eDtSALvXbvBQYPFWQ_-VviMSGAJ0WwjRc3yH8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed original statement asks for the complex-side component projections and the comparison with the real-side component projections at identical integral values. The frozen manuscript includes both requests. The formal target retains the real cotangent coordinates, the original two integral formulas, the monic quintic and distinct-real-root assumption. Its two component bijections require exact original-plane images for every actual component and its pointwise real-side multiplicity formula specifies the comparison even if projections coincide. The proposed classification formulas are the obligations to prove. The diagonal question and critical point or singular-fiber classification are separate numbered problems in the paper. Source correspondence is established by these definitions and obligations, while elaboration and mathematical verification belong to the service and proof CI.",
+  "source_digest": "61df2974965e64db2f610a413e2861492b764fecddbd3db60c994795296cae35",
+  "target_id": "proposition"
+}
